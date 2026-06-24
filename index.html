@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイ作物紹介サイト - イチゴ</title>
+    <style>
+        /* 基本スタイル（レスポンシブ対応：加点要素） */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff5f5; /* 背景色の装飾 */
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* 1. 大見出しの装飾 */
+        h1 {
+            color: #e63946;
+            text-align: center;
+            border-bottom: 3px solid #e63946;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #4a5568;
+            border-left: 5px solid #e63946;
+            padding-left: 10px;
+            margin-top: 30px;
+        }
+
+        /* 5. 画像のスタイル */
+        .crop-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 20px auto;
+        }
+
+        /* 4. 表（table）のスタイル */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #cbd5e0;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #ffe3e3;
+            color: #d90429;
+        }
+
+        /* ボタンのスタイル */
+        .btn-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+        /* 7. ボタン①：西条農業高校 */
+        .btn-saijo {
+            background-color: #2a9d8f;
+        }
+        .btn-saijo:hover {
+            background-color: #217a6f;
+        }
+        /* 8. ボタン②：栽培方法（タキイ種苗） */
+        .btn-栽培 {
+            background-color: #e63946;
+        }
+        .btn-栽培:hover {
+            background-color: #c12735;
+        }
+
+        /* JavaScript連動用のスタイル */
+        .active-js {
+            background-color: #ffb703 !important;
+            color: #000 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>マイ作物紹介：イチゴ（苺）</h1>
+
+    <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=800" alt="おいしそうなイチゴ" class="crop-img">
+
+    <h2>イチゴの特徴</h2>
+    <p>イチゴは甘みと酸味のバランスが絶妙で、子どもから大人まで大人気の果実（正しくは多年草の野菜）です。ビタミンCが非常に豊富に含まれており、数粒食べるだけで1日必要な量を摂取できると言われています。愛媛県をはじめ、全国各地で地域の気候に合わせた様々なブランド品種が栽培されています。</p>
+
+    <h2>栽培のポイント</h2>
+    <ul>
+        <li><strong>日当たりと風通し：</strong> 病気を防ぎ、甘い実を育てるために、日当たりの良い場所で管理します。</li>
+        <li><strong>水やり：</strong> 土の表面が乾いたらたっぷりと与えますが、過湿（水のやりすぎ）には注意します。</li>
+        <li><strong>病害虫対策：</strong> アブラムシやうどんこ病が発生しやすいため、見つけたら早めに対処します。</li>
+    </ul>
+
+    <h2>栽培カレンダー＆情報</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>項目</th>
+                <th>内容・時期</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>苗植え時期</td>
+                <td>10月 〜 11月（秋植え）</td>
+            </tr>
+            <tr>
+                <td>収穫時期</td>
+                <td>5月 〜 6月（春収穫）※ハウス栽培は冬〜春</td>
+            </tr>
+            <tr>
+                <td>栽培難易度</td>
+                <td>★★★☆☆（中級者向け・手順を守れば家庭でも育つ）</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>関連リンク</h2>
+    <div class="btn-container">
+        <a href="https://saijo-ah.esnet.ed.jp/" target="_blank" class="btn btn-saijo">西条農業高校 公式サイト</a>
+        
+        <a href="https://shop.takii.co.jp/v_contents/yasai/strawberry_cultivation.html" target="_blank" class="btn btn-栽培">イチゴの育て方（タキイ種苗）</a>
+    </div>
+
+    <h2>おまけ（応援ボタン）</h2>
+    <div style="text-align: center; margin-top: 10px;">
+        <button id="likeBtn" class="btn" style="background-color: #6c757d;">👍 このサイトを応援する</button>
+    </div>
+
+</div>
+
+<script>
+    // 加点要素：ボタンを押すと色と文字が変わるJavaScript
+    const likeBtn = document.getElementById('likeBtn');
+    likeBtn.addEventListener('click', function() {
+        this.classList.toggle('active-js');
+        if (this.classList.contains('active-js')) {
+            this.textContent = '🎉 応援ありがとうございます！';
+        } else {
+            this.textContent = '👍 このサイトを応援する';
+        }
+    });
+</script>
+
+</body>
+</html>
